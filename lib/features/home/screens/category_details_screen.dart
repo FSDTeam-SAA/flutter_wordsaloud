@@ -30,6 +30,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
   late final TradesmanController _tradesmanController;
   late final ClientProfileController _clientProfileController;
   String _selectedSort = 'rating';
+  String? _selectedTradesmanId;
 
   @override
   void initState() {
@@ -852,10 +853,13 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
     tradesman_model.Tradesman? tradesman,
   }) {
     final isVerified = _isVerified(tradesman);
+    final isSelected =
+        tradesman != null && tradesman.id == _selectedTradesmanId;
 
     return GestureDetector(
       onTap: () {
         if (tradesman != null) {
+          setState(() => _selectedTradesmanId = tradesman.id);
           _openTradesmanDetails(
             tradesman,
             name: name,
@@ -884,7 +888,7 @@ class _CategoryDetailsScreenState extends State<CategoryDetailsScreen> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: isTopRated
+                color: isSelected
                     ? const Color(0xFFAE3F30)
                     : const Color(0xFFF3E5CF),
                 width: 1.5,
